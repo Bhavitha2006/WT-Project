@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="A simple food website showcasing delicious recipes
+with detailed instructions and videos">
+ <title>Delicious Food Recipes</title>
+ <style>
+ body {
+ font-family: Arial, sans-serif;
+ margin: 0;
+ padding: 0;
+ background-color: #f8f8f8;
+}
+header {
+ background-color: #ff6347;
+ color: white;
+ padding: 20px;
+ text-align: center;
+}
+header h1 {
+ margin: 0;
+}
+nav {
+ text-align: center;
+ background-color: #333;
+ padding: 10px 0;
+}
+nav a {
+ color: white;
+ padding: 14px 20px;
+ text-decoration: none;
+ display: inline-block;
+}
+nav a:hover {
+ background-color: #575757;
+}
+.main-content {
+ display: flex;
+ justify-content: space-between; /* Distributes items evenly */
+ gap: 20px; /* Space between frames */
+ padding: 20px;
+}
+.food-item {
+ background-color: white;
+ padding: 20px;
+ width: 30%; /* 3 items per row */
+ text-align: center;
+ border-radius: 8px;
+ box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+ }
+.food-item img {
+ width: 100%;
+ height: 200px; /* Set a fixed height */
+ object-fit: cover; /* Ensures proper image fit */
+ border-radius: 8px;
+}
+.recipe-details {
+ margin-top: 10px;
+ text-align: center;
+}
+.video-container {
+ margin-top: 10px;
+ text-align: center;
+}
+footer {
+ background-color: #333;
+ color: white;
+ text-align: center;
+ padding: 10px;
+ position: fixed; 
+ width: 100%;
+ bottom : 0;
+}
+ </style>
+</head>
+<body>
+ <!-- Header Section -->
+ <header>
+ <h1>Delicious Food Recipes</h1>
+ <p>Explore the world of amazing recipes!</p>
+ </header>
+ <!-- Navigation Bar -->
+ <nav>
+ <a href="#home">Home</a>
+ <a href="#recipes">Recipes</a>
+ <a href="#contact">Contact</a>
+ </nav>
+<div class="container">
+ <h2>Food Quantity Calculator</h2>
+ <label for="foodItem">Choose a dish:</label>
+ <select id="foodItem">
+ <option value="pastaPrimavera">Pasta Primavera</option>
+ <option value="chocolateCake">Chocolate Cake</option>
+ <option value="caesarSalad">Caesar Salad</option>
+16
+ <option value="biriyani">Biriyani</option>
+ <option value="juices">Juices</option>
+ <option value="pavBhaji">Pav Bhaji</option>
+ <option value="manchurian">Manchurian</option>
+ <option value="tacos">Tacos</option>
+ <option value="semiyaPayasam">Semiya Payasam</option>
+ </select>
+<script>
+ function welcomeMessage() {
+ let speech = new SpeechSynthesisUtterance();
+ speech.text = "Welcome to the food processing website. Explore delicious recipes and calculate your food ingredients easily.";
+ speech.volume = 1; // Volume: 0 to 1
+ speech.rate = 1; // Speed of speech
+ speech.pitch = 1; // Pitch of speech
+ window.speechSynthesis.speak(speech);
+ }
+ // Trigger voice welcome message when the page loads
+ window.onload = function() {
+ setTimeout(welcomeMessage, 1000); // Delay to ensure it starts smoothly
+ };
+</script>
+ <label for="people">Number of people:</label>
+ <input type="number" id="people" value="1" min="1">
+ <button onclick="calculateIngredients()">Calculate</button>
+17
+ <div id="result"></div>
+ </div>
+ <script>
+ const ingredients = {
+ pastaPrimavera: { "Pasta (grams)": 100, "Vegetables (grams)": 50, "Olive Oil (tbsp)":
+1 },
+ chocolateCake: { "Flour (grams)": 200, "Sugar (grams)": 150, "Cocoa Powder(grams)": 50 },
+ caesarSalad: { "Lettuce (grams)": 100, "Croutons (grams)": 50, "Dressing (tbsp)": 2 },
+ biriyani: { "Rice (grams)": 150, "Chicken (grams)": 200, "Spices (tsp)": 2 },
+ juices: { "Fruit (pieces)": 2, "Sugar (tsp)": 2, "Water (ml)": 200 },
+ pavBhaji: { "Pav (pieces)": 2, "Mashed Vegetables (grams)": 100, "Butter (tbsp)": 1 },
+ manchurian: { "Vegetables (grams)": 100, "Cornflour (tbsp)": 2, "Soy Sauce (tsp)": 1
+},
+ tacos: { "Tortillas (pieces)": 2, "Meat (grams)": 150, "Cheese (grams)": 50 },
+ semiyaPayasam: { "Vermicelli (grams)": 50, "Milk (ml)": 200, "Sugar (grams)": 50 },
+ };
+ function calculateIngredients() {
+ let food = document.getElementById("foodItem").value;
+ let people = parseInt(document.getElementById("people").value);
+ let resultDiv = document.getElementById("result");
+ let selectedIngredients = ingredients[food];
+ let output = `<h3>Ingredients for ${people} people:</h3><ul>`;
+ for (let item in selectedIngredients) {
+ output += `<li>${item}: ${selectedIngredients[item] * people}</li>`;
+18
+ }
+ output += `</ul>`;
+ resultDiv.innerHTML = output;
+ }
+ </script>
+ <!-- Main Content Section with Recipe Details -->
+ <div class="main-content" id="recipes">
+ <!-- Recipe 1: Pasta Primavera -->
+ <div class="food-item">
+ <h2>Pasta Primavera</h2>
+ <img src=" https://img.freepik.com/free-photo/penne-pasta-tomato-sauce-withchicken-tomatoes-wooden-table_2829-19744.jpg"width="100" breadth="150">
+ <p>A fresh and vibrant pasta dish with vegetables.</p>
+ <a href="#pasta-recipe" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for Pasta Primavera) -->
+ <div class="recipe-details" id="pasta-recipe" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+ <li>200g pasta</li>
+ <li>1 cup mixed vegetables (carrots, bell peppers, broccoli)</li>
+ <li>2 tbsp olive oil</li>
+ <li>2 cloves garlic, minced</li>
+ <li>Salt and pepper to taste</li>
+ <li>Parmesan cheese (optional)</li>
+19
+ </ul>
+ <h3>Instructions:</h3>
+ <ol>
+ <li>Boil pasta according to package instructions.</li>
+ <li>In a large pan, heat olive oil and saut  garlic until fragrant.</li>
+ <li>Add mixed vegetables and cook until tender.</li>
+ <li>Mix the cooked pasta with the vegetables.</li>
+ <li>Season with salt and pepper and top with Parmesan if desired.</li>
+ </ol>
+ </div>
+ <!-- Video Link for Pasta Primavera -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+ <iframe width="360" height="315"
+src="https://www.youtube.com/embed/Up9V3XpXscM" frameborder="0"
+allowfullscreen></iframe>
+ </div>
+ </div>
+ <!-- Recipe 2: Chocolate Cake -->
+ <div class="food-item">
+ <h2Chocolate Cake</h2>
+ <img
+src="https://assets.winni.in/product/primary/2024/3/94564.jpeg?dpr=2&w=220"alt="chocolat
+e-cake" width="500" height="50">
+ <a href="#chocolate-cake-recipe" style="text-decoration: none; color:
+#ff6347;">View Recipe</a>
+20
+ <!-- Recipe Details (for Chocolate Cake) -->
+ <div class="recipe-details" id="chocolate-cake-recipe" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+ <li>1 and 1/2 cups all-purpose flour</li>
+ <li>1 cup cocoa powder</li>
+ <li>1 cup sugar</li>
+ <li>2 eggs</li>
+ <li>1/2 cup milk</li>
+ <li>1/2 cup vegetable oil</li>
+ <li>1 tsp baking powder</li>
+ <li>1 tsp vanilla extract</li>
+ <li>1/2 cup boiling water</li>
+ </ul>
+ <h3>Instructions:</h3>
+ <ol>
+ <li>Preheat oven to 350 F (175 C) and grease two 9-inch cake pans.</li>
+ <li>Mix flour, cocoa powder, sugar, and baking powder in a bowl.</li>
+ <li>Add eggs, milk, and oil, and mix until smooth.</li>
+ <li>Stir in boiling water until the batter is thin.</li>
+ <li>Pour the batter into the prepared pans and bake for 30-35 minutes.</li>
+ <li>Cool completely before frosting with your favorite icing.</li>
+ </ol>
+ </div>
+21
+ <!-- Video Link for Chocolate Cake -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+ <iframe width="360" height="315"
+src="https://www.youtube.com/embed/dsJtgmAhFF4" frameborder="0"
+allowfullscreen></iframe>
+ </div>
+ </div>
+ <!-- Recipe 3: Caesar Salad -->
+ <div class="food-item">
+ <h2>Caesar Salad</h2>
+ <img src="https://encryptedtbn0.gstatic.com/images?q=tbn:ANd9GcRdvrrMri7vUYf6lMjAzFbzjTXa7vFfyikdgQ&s"
+alt="Caesar Salad">
+ <p>A classic salad with crisp lettuce, croutons, and creamy dressing.</p>
+ <a href="#caesar-salad-recipe" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for Caesar Salad) -->
+ <div class="recipe-details" id="caesar-salad-recipe" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+ <li>2 cups Romaine lettuce, chopped</li>
+ <li>1/2 cup croutons</li>
+ <li>1/4 cup Caesar dressing</li>
+ <li>Parmesan cheese, grated</li>
+ </ul>
+22
+ <h3>Instructions:</h3>
+ <ol>
+ <li>Wash and chop the lettuce.</li>
+ <li>Toss the lettuce with Caesar dressing.</li>
+ <li>Add croutons and grated Parmesan cheese.</li>
+ <li>Serve immediately.</li>
+ </ol>
+ </div>
+ <!-- Video Link for Caesar Salad -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+ <iframe width="360" height="315"
+src="https://www.youtube.com/embed/iA7vjDuL1FY" frameborder="0"
+allowfullscreen></iframe>
+ </div>
+ </div>
+ </div>
+<!-- Main Content Section with Recipe Details -->
+ <div class="main-content" id="recipes">
+<!--Recipe 4: biriyani -->
+ <div class="food-item">
+ <h2>biriyani</h2>
+ <img src="https://sulthansbiriyani.in/wp-content/uploads/2021/01/Sulthans-specialBiryani.jpg" alt="biriyani">
+ <p> a hot spicy biriyani for non veg lovers.</p>
+23
+ <a href="#biriyani-recipe" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for biriyani) -->
+ <div class="recipe-details" id="biriyani-recipe" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+ <li>2 cups Basmati rice</li>
+ <li>500g Chicken (or mutton, beef, or vegetables)</li>
+ <li>2 large Onions, thinly sliced</li>
+ <li>2 Tomatoes, chopped</li>
+ <li>1/2 cup Yogurt</li>
+ <li>2 tablespoons Ginger-garlic paste</li>
+ <li>2 tablespoons Biryani masala</li>
+ <li>1 teaspoon Red chili powder</li>
+ <li>1/2 teaspoon Turmeric powder</li>
+ <li>1 teaspoon Garam masala</li>
+ <li>1 teaspoon Coriander powder</li>
+ <li>1-inch Cinnamon stick</li>
+ <li>4-5 Cloves</li>
+ <li>3-4 Cardamom pods</li>
+ <li>1 Bay leaf</li>
+ <li>Fresh coriander and mint leaves</li>
+ <li>1 tablespoon Lemon juice</li>
+ <li>2 tablespoons Ghee (clarified butter)</li>
+ <li>2 tablespoons Vegetable oil</li>
+24
+ <li>4 cups Water</li>
+ <li>Salt, to taste</li>
+ <li>Optional: Saffron soaked in warm milk</li>
+ </ul>
+ <h3>Instructions:</h3>
+ <ol>
+ <li>Cook the rice and set it aside.</li>
+ <li>Prepare the chicken/mutton mixture with spices and yogurt.</li>
+ <li>Layer rice and meat, then cook on low heat for 15-20 minutes.</li>
+ <li>Serve with raita or salad.</li>
+ </ol>
+ </div>
+<!-- Video Link for biriyani -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+ <iframe width="360" height="315" src="https://encryptedvtbn0.gstatic.com/video?q=tbn:ANd9GcRuSstWC-CunsY50MCCuPYk-lBnccuJGNhySw"
+frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-inpicture" allowfullscreen></iframe>
+ </div>
+ </div>
+ <!--Recipe 5:jucie -->
+<div class="food-item">
+ <h2>juices</h2>
+25
+ <img src="https://media.istockphoto.com/id/1253099922/photo/assortment-of-freshfruits-and-vegetables-juices-in-rainbowcolors.jpg?s=612x612&w=0&k=20&c=lFC0lAcR0FoPegoMTuJxc3fEAISbJVwZ1VmWNH
+zVEX8="alt="chocolate-cake">
+ <a href="#juices" style="text-decoration: none; color: #ff6347;">View Recipe</a>
+ <!-- Recipe Details (for juices) -->
+ <div class="recipe-details" id="juices" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+ <li>4 fresh oranges</li>
+ <li>1 tablespoon of honey (optional)</li>
+ <li>Ice cubes (optional)</li>
+ </ul>
+ <h3>Instructions:</h3>
+ <ol>
+ <p>1. Cut the oranges in half and extract the juice using a juicer.</p>
+ <p>2. Pour the juice into a glass. If you like, add honey to sweeten it and ice cubes for a
+chilled drink.</p>
+ <p>3. Stir well and enjoy your fresh orange juice!</p>
+ </ol>
+ </div>
+ <!-- Video Link for juices -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+<iframe width="360" height="315" src="https://www.youtube.com/embed/OJQPIVqH-M" frameborder="0" allowfullscreen></iframe>
+26
+</div>
+ </div>
+<!--Recipe 6:pav bhaji -->
+ <div class="food-item">
+ <h2>pav bhaji</h2>
+ <img src="https://amritsruae.com/blog/wp-content/uploads/2022/03/Pav-Bhaji870x635-1.jpg"alt="pav bhaji">
+ <a href="#pav bhaji" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for pav bhaji) -->
+ <div class="recipe-details" id="pav bhaji" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+<li>2 large potatoes (boiled and mashed)</li>
+ <li>1 cup cauliflower (finely chopped)</li>
+ <li>1/2 cup green peas</li>
+ <li>1/2 cup capsicum (finely chopped)</li>
+ <li>1 large onion (finely chopped)</li>
+ <li>2 tomatoes (finely chopped)</li>
+ <li>1/2 cup butter</li>
+ <li>1 tsp ginger-garlic paste</li>
+ <li>1 tsp red chili powder</li>
+ <li>1 tsp pav bhaji masala</li>
+ <li>Salt to taste</li>
+ <li>1 lemon</li>
+27
+ <li>Fresh coriander leaves for garnish</li>
+ <li>6 pav (bread rolls)</li>
+ </ul>
+ <h2>Instructions:</h2>
+ <ol>
+ <li>Heat butter in a pan and saut  onions until translucent.</li>
+ <li>Add ginger-garlic paste and cook for a minute.</li>
+ <li>Add chopped tomatoes and cook until soft.</li>
+ <li>Mix in capsicum, cauliflower, and peas; cook for 5 minutes.</li>
+ <li>Add mashed potatoes, red chili powder, pav bhaji masala, and salt.</li>
+ <li>Mash the mixture well and cook for another 5 minutes.</li>
+ <li>Garnish with fresh coriander and a squeeze of lemon.</li>
+ <li>Toast the pav with butter on a pan and serve hot with bhaji.</li>
+ </ol>
+ </div>
+ <!-- Video Link for phav bhaji -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+<iframe width="360" height="315"
+src="https://www.youtube.com/embed/dz6eh3U5zEM" frameborder="0"
+allowfullscreen></iframe>
+ </div>
+ </div>
+</div>
+<!-- Main Content Section with Recipe Details -->
+28
+ <div class="main-content" id="recipes">
+<!--Recipe 7:manchurian -->
+<div class="food-item">
+ <h2>manchurian</h2>
+ <img src="https://tse1.mm.bing.net/th?id=OIP.YEbaUirpuluqyHNbrXjkAHaE8&pid=Api&P=0&h=180 "alt="Manchurian"><br><br>
+ <a href="#manchurian" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for manchurian) -->
+ <div class="recipe-details" id="manchurian" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+<li>1 cup cabbage, finely chopped</li>
+ <li>1/2 cup carrots, finely grated</li>
+ <li>1/4 cup green beans, finely chopped (optional)</li>
+ <li>1/4 cup spring onions, chopped</li>
+ <li>1-2 green chilies, finely chopped</li>
+ <li>2-3 tbsp cornflour</li>
+ <li>2 tbsp all-purpose flour (maida)</li>
+ <li>1 tsp ginger-garlic paste</li>
+ <li>1 tsp soy sauce</li>
+ <li>1 tsp black pepper</li>
+ <li>Salt to taste</li>
+ <li>Oil for frying</li>
+29
+ </ul>
+ <h3>For the Manchurian Sauce:</h3>
+ <ul>
+ <li>2 tbsp oil</li>
+ <li>1 tbsp ginger-garlic paste</li>
+ <li>1 small onion, finely chopped</li>
+ <li>1/2 bell pepper, finely chopped</li>
+ <li>2-3 tbsp soy sauce</li>
+ <li>1 tbsp vinegar</li>
+ <li>1 tbsp tomato ketchup</li>
+ <li>1 tbsp chili sauce (or to taste)</li>
+ <li>1/2 cup water</li>
+ <li>1 tsp cornflour (mixed in 1/4 cup water to make a slurry)</li>
+ <li>Salt and pepper to taste</li>
+ <li>1 tbsp spring onions (for garnish)</li>
+ </ul>
+ <h2>Instructions:</h2>
+ <ol>
+ <li><strong>Prepare the vegetables:</strong> Grate or finely chop the cabbage,
+carrots, and any other vegetables you are using.</li>
+ <li><strong>Mix ingredients:</strong> In a mixing bowl, add the chopped
+vegetables, spring onions, green chilies, ginger-garlic paste, soy sauce, black pepper, salt,
+cornflour, and flour. Mix everything well to form a dough-like consistency.</li>
+ <li><strong>Shape into balls:</strong> Take small portions of the mixture and roll
+them into smooth balls (about the size of a walnut).</li>
+30
+ <li><strong>Fry the balls:</strong> Heat oil in a pan or deep fryer. Once hot, drop
+the vegetable balls carefully and fry them until they turn golden brown and crisp. Remove
+and drain excess oil on a paper towel.</li>
+ <li><strong>Prepare the sauce:</strong> In a separate pan, heat oil and saut  the
+ginger-garlic paste, chopped onions, and bell peppers until they soften.</li>
+ <li><strong>Make the sauce:</strong> Add soy sauce, vinegar, tomato ketchup, chili
+sauce, and water. Stir well and bring it to a simmer.</li>
+ <li><strong>Thicken the sauce:</strong> Add the cornflour slurry (cornflour mixed
+with water) and cook for a few minutes until the sauce thickens to your desired
+consistency.</li>
+ <li><strong>Combine:</strong> Gently add the fried vegetable balls to the sauce and
+toss them to coat the balls in the sauce.</li>
+ <li><strong>Garnish:</strong> Garnish with chopped spring onions and serve hot
+with rice or noodles.</li>
+ </ol>
+</div>
+ <!-- Video Link for manchurian -->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+<iframe width="360" height="315" src="https://www.youtube.com/embed/2-
+uu7l3Qwuo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encryptedmedia; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
+ </div>
+<!--Recipe 8:tacos -->
+<div class="food-item">
+ <h2>tacos</h2>
+31
+ <img src="https://tse1.mm.bing.net/th?id=OIP.Njy-lLsZNZEOaPusKcysAHaE8&pid=Api&P=0&h=180 "alt="tacos">
+ <a href="#tacos" style="text-decoration: none; color: #ff6347;">View Recipe</a>
+ <!-- Recipe Details (for tacos) -->
+ <div class="recipe-details" id="tacos" style="display:none;">
+ <h3>Ingredients:</h3>
+ <ul>
+<li>500g ground beef or chicken (or vegetarian option like beans or tofu)</li>
+ <li>1 small onion, chopped</li>
+ <li>2 cloves garlic, minced</li>
+ <li>1 packet taco seasoning mix (or use homemade mix)</li>
+ <li>1/2 cup water or broth</li>
+ <li>1 tbsp olive oil</li>
+ <li>Salt and pepper to taste</li>
+ <h3>For the Taco Toppings:</h3>
+ <ul>
+ <li>Shredded lettuce</li>
+ <li>Chopped tomatoes</li>
+ <li>Shredded cheddar or Mexican cheese</li>
+ <li>Chopped onions</li>
+ <li>Sour cream</li>
+ <li>Salsa</li>
+ <li>Chopped cilantro (optional)</li>
+ <li>Guacamole (optional)</li>
+ </ul>
+32
+ <h3>For the Taco Shells:</h3>
+ <ul>
+ <li>12 soft or hard taco shells (store-bought or homemade)</li>
+ </ul>
+ </ul>
+ <h2>Instructions:</h2>
+ <ol>
+ <li><strong>Prepare the taco filling:</strong> In a large pan, heat olive oil over
+medium heat. Add the chopped onion and garlic, and saut  until softened.</li>
+ <li><strong>Cook the meat:</strong> Add the ground beef (or chicken/vegetarian
+option) to the pan. Cook until browned and fully cooked, breaking it apart with a spoon as it
+cooks.</li>
+ <li><strong>Add seasoning:</strong> Stir in the taco seasoning mix and water (or
+broth). Let it simmer for 5-10 minutes until the mixture thickens and is well combined.
+Season with salt and pepper to taste.</li>
+ <li><strong>Prepare the taco shells:</strong> Heat the taco shells according to the
+package instructions (usually by baking or warming in the microwave). If using soft tortillas,
+simply warm them in a pan or microwave.</li>
+ <li><strong>Assemble the tacos:</strong> Spoon the taco filling into each shell, then
+top with shredded lettuce, chopped tomatoes, cheese, onions, and your favorite toppings (sour
+cream, salsa, guacamole, etc.).</li>
+ <li><strong>Serve:</strong> Serve the tacos immediately, and enjoy your homemade
+tacos with your favorite sides!</li>
+ </ol>
+</div>
+ <!-- Video Link for tacos-->
+ <div class="video-container">
+33
+ <h3>Watch the Video Recipe:</h3>
+<iframe width="360" height="315"
+src="https://www.youtube.com/embed/7_UtpAf2Mag" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-inpicture" allowfullscreen></iframe>
+ </div>
+ </div>
+ <!--Recipe 9:chicken lollipops -->
+<div class="food-item">
+ <h2>chicken lollipops</h2>
+ <img src="https://e0.pxfuel.com/wallpapers/469/43/desktop-wallpaper-droolssschicken-lollipop.jpg"alt="chicken lollipops">
+ <a href="#chicken lollipops" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+
+ <!-- Recipe Details (for chicken lollipops) -->
+ <div class="recipe-details" id="chicken lollipops" style="display:none;">
+<h2>Ingredients:</h2>
+ <ul>
+ <li>10-12 chicken wings (drumette part, with the bone exposed)</li>
+ <li>1 tbsp ginger-garlic paste</li>
+ <li>1 tbsp soy sauce</li>
+ <li>1 tbsp chili sauce</li>
+ <li>1 tbsp vinegar</li>
+ <li>1/2 tsp red chili powder (adjust to taste)</li>
+ <li>1/2 tsp turmeric powder</li>
+34
+ <li>1/2 tsp garam masala powder</li>
+ <li>1 tbsp cornflour (cornstarch)</li>
+ <li>2 tbsp all-purpose flour (maida)</li>
+ <li>1 egg</li>
+ <li>Salt to taste</li>
+<li>Oil for frying</li>
+ </ul>
+ <h2>Instructions:</h2>
+ <ol>
+ <li><strong>Prepare the chicken wings:</strong> Trim the chicken wings by
+scraping the meat down to the end of the bone, leaving the bone exposed (you can ask your
+butcher to do this). This is what gives the  lollipop  effect.</li>
+ <li><strong>Marinate the chicken:</strong> In a large bowl, combine ginger-garlic
+paste, soy sauce, chili sauce, vinegar, red chili powder, turmeric powder, garam masala,
+cornflour, all-purpose flour, egg, and salt. Mix well. Add the chicken wings and coat them
+thoroughly with the marinade. Let it marinate for at least 30 minutes to 1 hour.</li>
+ <li><strong>Fry the chicken:</strong> Heat oil in a deep pan or wok over medium
+heat. Once the oil is hot, fry the chicken wings in batches until they are golden brown and
+crispy on the outside (about 6-8 minutes). Make sure the chicken is cooked through and the
+batter is crispy.</li>
+ <li><strong>Serve:</strong> Remove the chicken lollipops from the oil and drain
+excess oil on paper towels. Serve hot with a side of your favorite dipping sauce or
+chutney.</li>
+ </ol>
+</div>
+ <!-- Video Link for chicken lollipops-->
+ <div class="video-container">
+35
+ <h3>Watch the Video Recipe:</h3>
+<iframe width="360" height="315"
+src="https://www.youtube.com/embed/lXbLQ1CQlxQ" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-inpicture" allowfullscreen></iframe>
+</div>
+ </div>
+</div>
+<!-- Main Content Section with Recipe Details -->
+ <div class="main-content" id="recipes">
+<!--Recipe 10:semiya payasam -->
+<div class="food-item">
+ <h2>semiya payasam</h2>
+ <img src="https://i.ytimg.com/vi/yhXkVNOzL5g/maxresdefault.jpg"alt="semiya
+payasam">
+ <a href="#semiya payasam" style="text-decoration: none; color: #ff6347;">View
+Recipe</a>
+ <!-- Recipe Details (for semiya payasam\) -->
+ <div class="recipe-details" id="semiya payasam" style="display:none;">
+<h2>Ingredients:</h2>
+ <ul>
+ <li>1 cup Semiya (Vermicelli)</li>
+ <li>3 cups full-fat milk</li>
+ <li>1/2 cup sugar (or to taste)</li>
+ <li>1/4 cup ghee (clarified butter)</li>
+ <li>10-12 cashews</li>
+36
+ <li>10-12 almonds (optional)</li>
+ <li>5-6 cardamom pods (crushed)</li>
+ <li>1/2 cup grated coconut (optional)</li>
+ <li>Pinch of saffron strands (optional)</li>
+ <li>Water (if needed to adjust consistency)</li>
+ </ul>
+ <h2>Instructions:</h2>
+ <ol>
+ <li><strong>Roast the semiya:</strong> In a pan, heat 2 tbsp of ghee. Add the semiya
+and roast it on low heat for 3-4 minutes until golden brown. Set it aside.</li>
+ <li><strong>Prepare the milk:</strong> In a separate pan, bring the milk to a boil.
+Reduce the heat and let it simmer for 5-10 minutes.</li>
+ <li><strong>Cook the semiya:</strong> In the same pan you used for roasting, add
+the remaining ghee and saut  the cashews and almonds until golden brown. Then, add the
+roasted semiya to this pan and mix well.</li>
+ <li><strong>Add milk and sugar:</strong> Pour the simmered milk into the pan with
+the semiya and mix. Add sugar and crushed cardamom, and stir well until the sugar dissolves
+completely. Cook for an additional 5 minutes until the semiya softens.</li>
+ <li><strong>Final touch:</strong> If using, add grated coconut, saffron, and stir well.
+Let the payasam simmer for another 2-3 minutes until it reaches a creamy consistency.</li>
+ <li><strong>Serve:</strong> Once done, remove from heat and serve warm or
+chilled. Garnish with more cashews and almonds if you like!</li>
+ </ol>
+</div>
+ <!-- Video Link for semiya payasam-->
+ <div class="video-container">
+ <h3>Watch the Video Recipe:</h3>
+37
+<iframe width="360" height="315"
+src="https://www.youtube.com/embed/5tNKCzy2Ugs" frameborder="0"
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-inpicture" allowfullscreen></iframe>
+ </div>
+ </div>
+ <!-- Footer Section -->
+ <footer>
+ <p>&copy; 2025 Delicious Food Recipes. All rights reserved.</p>
+ </footer>
+ <script>
+ // Toggle visibility of recipe details when clicked
+ document.querySelectorAll('a').forEach(function(link) {
+ link.addEventListener('click', function(event) {
+ event.preventDefault();
+ const recipeId = link.getAttribute('href').substring(1);
+ const recipeDetails = document.getElementById(recipeId);
+ recipeDetails.style.display = recipeDetails.style.display === 'none' ? 'block' : 'none';
+ });
+ });
+ </script>
+</body>
+</html>
